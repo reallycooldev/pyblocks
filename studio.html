@@ -305,18 +305,43 @@ function runStudio(){
 function clearOut(){document.getElementById("out").textContent="Output cleared.";document.getElementById("tcanvas").innerHTML="";document.getElementById("errHelp").textContent="";}
 function clearIn(){if(!document.getElementById("code").value||confirm("Clear all code in this file?")){document.getElementById("code").value="";syncHL();showToast("🗑️","Input cleared");}}
 function clearAll(){if(!document.getElementById("code").value||confirm("Clear both code input and output?")){document.getElementById("code").value="";syncHL();clearOut();showToast("💥","Input & output cleared");}}
-function downloadPy(){
-  const f=files.find(x=>x.id===curFid)||files.at(0);
-  const code=document.getElementById("code").value;
-  const blob=new Blob(Array.of(code),{type:"text/x-python;charset=utf-8"});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement("a");
-  a.href=url;a.download=f.name;
-  document.body.appendChild(a);a.click();a.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),1000);
-  if(navigator.clipboard)navigator.clipboard.writeText(code).catch(()=>{});
-  unlockTrophy("code_export","Code Exporter");
-  showToast("⬇️","Downloaded & Copied!",f.name);
+function downloadPy() {
+  const rawName = (typeof currentFile !== "undefined" && currentFile)
+    ? currentFile
+    : (typeof activeFile !== "undefined" && activeFile ? activeFile : "main.py");
+  const fileName = rawName.endsWith(".py") ? rawName : rawName + ".py";
+  const editor = document.getElementById("code") || document.getElementById("editor") || document.querySelector("textarea");
+  const code = editor ? editor.value : "";
+
+  if (!code.trim()) return;
+
+  // 1. Safe clipboard backup (won't block file download if restricted)
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(code).catch(() => {});
+  }
+
+  // 2. Mobile-safe file download (must append <a> to body before .click())
+  try {
+    const blob = new Blob(Array.of(code), { type: "text/x-python;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = fileName;
+    a.style.display = "none";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => {
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }, 500);
+  } catch (err) {
+    const a = document.createElement("a");
+    a.href = "data:text/x-python;charset=utf-8," + encodeURIComponent(code);
+    a.download = fileName;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  }
 }
 
 document.getElementById("code").addEventListener("keydown",e=>{
