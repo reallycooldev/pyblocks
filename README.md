@@ -1,8 +1,13 @@
-# ⚡ PyBlocks Studio 2.3
+# ⚡ PyBlocks Studio 2.3.1
 
 An offline-capable, zero-server **Python 3 IDE, 120-Stage Quad-Course Academy, and Turtle Graphics Playground** built for desktop, tablet, and mobile browsers.
 
-🔗 **Live App:** [pyblocks-studio.aiden-austin.workers.dev](https://workers.dev)
+🔗 **Live App:** [pyblocks-studio.aiden-austin.workers.dev](https://pyblocks-studio.aiden-austin.workers.dev)
+
+---
+
+## 🛠️ What's New in V2.3.1
+* **📥 Mobile & Tablet `.py` Download Fix (`studio.html`):** Fixed `downloadPy()` silently failing on mobile/tablet browsers by attaching temporary download anchors to `document.body`, isolating clipboard permission checks so they never block file saves, and adding a `data:text/x-python` URI fallback.
 
 ---
 
