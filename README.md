@@ -2,7 +2,7 @@
 
 An offline-capable, zero-server **Python 3 IDE, 120-Stage Quad-Course Academy, and Turtle Graphics Playground** built for desktop, tablet, and mobile browsers.
 
-🔗 **Live App:** [pyblocks-studio.aiden-austin.workers.dev](https://pyblocks-studio.aiden-austin.workers.dev)
+🔗 **Live App:** [pyblocks-studio.ilikecats.workers.dev](https://pyblocks-studio.ilikecats.workers.dev)
 
 ---
 
